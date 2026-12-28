@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      S.A.P.I.E.N.: Semi-Autonomous Primate for Industry, Extraction and Nepeta
+    </title>
+    <meta
+      name="description"
+      content="A trading game run by cats, for four traders and the humans who do the work. Play it alone against bots, in the browser or a terminal."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="S.A.P.I.E.N." />
+    <meta
+      property="og:description"
+      content="A trading game run by cats, for four traders and the humans who do the work."
+    />
+    <!-- Whoever shows a link fetches these from elsewhere, so they are whole. -->
+    <meta
+      property="og:url"
+      content="https://slightlyfunnydeal.github.io/sapien/"
+    />
+    <meta
+      property="og:image"
+      content="https://slightlyfunnydeal.github.io/sapien/title.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <style>
+      /* Unscii 16 by Viznut, in the public domain: http://viznut.fi/unscii/ */
+      @font-face {
+        font-family: "Unscii";
+        src: url("unscii-16.woff") format("woff");
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+      /* A window can end on half a pixel of the display. The picture is then
+         stretched by that much, and smoothing would blur all of it. */
+      canvas {
+        image-rendering: pixelated;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import { boot } from "./boot.js";
+      boot();
+    </script>
+  </body>
+</html>

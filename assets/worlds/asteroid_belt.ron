@@ -1,0 +1,34 @@
+// The Asteroid belt, where nothing grows but in greenhouses. `temperate.ron` says what each
+// value is.
+(
+    id: AsteroidBelt,
+    // On a rock of its own, right of the middle.
+    port: (6, 2),
+    rivers: [],
+    // Nothing is Fertile.
+    oases: 0,
+    hills: 16,
+    mixed: 14,
+    richness: [0, 0, 1, 1, 2, 3, 4],
+    events: [
+        (SolarFlare, 4),
+        (CropBlight, 2),
+        (GravityQuake, 3),
+        (RaiderFleet, 2),
+        (SupplyShuttle, 2),
+        (HumanHoliday, 2),
+        (UnionDrive, 2),
+        // Its own disaster.
+        (Collision, 1),
+    ],
+    changes: (
+        // Rations come from greenhouses, whose lamps take Power: Rations, Power, Alloy,
+        // Nepeta.
+        greenhouse: Some(5),
+        power: Some((2, 0, 1, 1)),
+        // There is no night.
+        grows: Some((0, 1, 0, 0)),
+        // With no more Nepeta than on Volcanic, more get away, so one counts for less.
+        escapee: Some(90),
+    ),
+)

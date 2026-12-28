@@ -1,0 +1,181 @@
+[package]
+name = "sapien"
+description = "S.A.P.I.E.N.: Semi-Autonomous Primate for Industry, Extraction and Nepeta. A trading game for the terminal and the browser, run by cats."
+version = "0.1.0"
+authors = ["SlightlyFunnyDeal"]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SlightlyFunnyDeal/sapien"
+readme = "README.md"
+keywords = ["game", "trading", "cats", "tui", "terminal"]
+categories = ["games"]
+rust-version = "1.97.1"
+default-run = "sapien"
+include = [
+    "/src/**",
+    "!/src/**/snapshots/**",
+    "/assets/**",
+    "!/assets/demo.*",
+    "/README.md",
+    "/LICENSE-*",
+    "/CHANGELOG.md",
+]
+
+# The layers are features, each building on the one below, so building a layer
+# alone proves it doesn't reach upward: sim < game < audio < app.
+[features]
+default = ["app"]
+# The rules: integers and ticks, no Bevy, no plurimus, no I/O.
+sim = ["dep:bonsai-bt", "dep:postcard", "dep:rand_chacha", "dep:ron", "dep:serde"]
+# The tool that measures games of bots. A feature of its own, so installing the
+# game doesn't install it too.
+balance = ["sim"]
+# The server for games with others. Only what is in `src/bin/sapiend` uses its crates.
+server = ["sim", "dep:getrandom", "dep:russh", "dep:tokio"]
+# Everything on screen: the Bevy plugin that presents the rules.
+game = [
+    "sim",
+    "dep:bevy_app",
+    "dep:bevy_ecs",
+    "dep:bevy_time",
+    "dep:bevy_transform",
+    "dep:plurimus",
+]
+# The sound: a synthesizer for the game's cues, and something to play it on.
+audio = ["game", "dep:rodio"]
+# The binary, for the terminal natively and the browser as wasm.
+app = ["audio", "dep:etcetera", "dep:web-sys"]
+
+# The binary only calls the library, which has the tests.
+[lib]
+doctest = false
+
+# Never `cat`, which would shadow coreutils.
+[[bin]]
+name = "sapien"
+path = "src/main.rs"
+required-features = ["app"]
+test = false
+
+[[bin]]
+name = "balance"
+path = "src/bin/balance/main.rs"
+required-features = ["balance"]
+
+[[bin]]
+name = "sapiend"
+path = "src/bin/sapiend/main.rs"
+required-features = ["server"]
+
+# Runs the server, and the machine's own `ssh` against it.
+[[test]]
+name = "server"
+path = "tests/server/main.rs"
+required-features = ["server"]
+
+[dependencies]
+# sim
+# Pinned: it is before 1.0 and moves fast.
+bonsai-bt = { version = "=0.14.0", default-features = false, optional = true }
+rand_chacha = { version = "0.10.0", default-features = false, optional = true }
+ron = { version = "0.12.3", optional = true }
+serde = { version = "1.0.230", features = ["derive"], optional = true }
+# game
+bevy_app = { version = "0.20.1", default-features = false, optional = true }
+bevy_ecs = { version = "0.20.1", default-features = false, features = ["std"], optional = true }
+bevy_time = { version = "0.20.1", default-features = false, features = ["std"], optional = true }
+bevy_transform = { version = "0.20.1", default-features = false, optional = true }
+# The renderer: a Bevy backend over ratatui's cells. `2d` draws the pixel art,
+# and `ui` carries the ratatui widgets the HUD is made of.
+plurimus = { version = "1.2.0", default-features = false, features = ["ui", "2d"], optional = true }
+# What a kept game is written in.
+postcard = { version = "1.2.0", default-features = false, features = ["use-std"], optional = true }
+
+# audio
+# Playback only: there is nothing to decode. On Linux it links against ALSA.
+rodio = { version = "0.23.0", default-features = false, features = ["playback"], optional = true }
+
+# The terminal backend. A target's table can't depend on a feature, so on a
+# native target `game` alone also builds it.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# Where the platform wants a program's files.
+etcetera = { version = "0.11.0", optional = true }
+plurimus = { version = "1.2.0", default-features = false, features = ["crossterm"], optional = true }
+
+# The server. Its crates reach for the system, so it isn't built for the browser.
+[target.'cfg(unix)'.dependencies]
+# Codes and seeds that nobody can guess.
+getrandom = { version = "0.4.4", optional = true }
+# Without its default features it knows no RSA. The game's own keys are Ed25519.
+russh = { version = "0.67.1", default-features = false, features = ["ring", "flate2", "kex-mlkem"], optional = true }
+tokio = { version = "1.55.0", default-features = false, features = ["rt-multi-thread", "net", "io-util", "macros", "sync", "time", "signal"], optional = true }
+
+# The browser backend, WebAudio, the page's address for its `?lag=` option, and
+# where it keeps things.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+rodio = { version = "0.23.0", default-features = false, features = ["wasm-bindgen"], optional = true }
+plurimus = { version = "1.2.0", default-features = false, features = ["web"], optional = true }
+web-sys = { version = "0.3.107", features = ["Location", "Performance", "Storage", "Window"], optional = true }
+
+[dev-dependencies]
+insta = "1.49.0"
+plurimus = { version = "1.2.0", default-features = false, features = ["test-util"] }
+# Reads how our messages are laid out. Pinned, as what it says of them is in the number
+# that versions of the game know each other by.
+serde-reflection = { version = "=0.7.0", default-features = false }
+
+# Winds the server's clock forward.
+[target.'cfg(unix)'.dev-dependencies]
+tokio = { version = "1.55.0", default-features = false, features = ["test-util"] }
+
+# Runs tests in wasm, under Node.
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "0.3.80"
+
+[lints.rust]
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Only the command line writes to the terminal unasked, so a print elsewhere
+# is a bug; and a hash type iterates in no fixed order, which a replay
+# or a snapshot must never rest on.
+print_stdout = "warn"
+print_stderr = "warn"
+dbg_macro = "warn"
+iter_over_hash_type = "warn"
+redundant_clone = "warn"
+
+cast_lossless = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+needless_pass_by_value = "allow"
+type_complexity = "allow"
+
+# A debug build runs its dependencies optimised.
+[profile.dev.package."*"]
+opt-level = 3
+
+# The browser build: size over speed. Not stripped, because wasm-bindgen reads
+# the module's feature section.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+
+# The release binaries. Debian and Fedora reject binaries that keep a symbol
+# table, so a release build's backtrace shows addresses.
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

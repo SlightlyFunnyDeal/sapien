@@ -1,0 +1,376 @@
+// Colours and names for everything drawn. A colour is (red, green, blue).
+(
+    // Each world's ground, the darker tone its terrain marks take, and what an event
+    // makes of the two:
+    //   W X  in the band of a flare's light, or the light from a tower
+    //   Y Z  after a flare, on a Power plot
+    //   N O  a blighted plot, and E its icon
+    //   P Q  the rest of a blighted row
+    //   R T  a flood's water, and the river's bed under it
+    //   s t  sand in the air
+    //   G M  land that a vent keeps warm, which is no event
+    //   F H  what a disaster leaves on plots, which is frost or dust, J where frost glints,
+    //        and K an icon under it, or a lamp that is out
+    //   U V  space between rocks, and a star in it
+    fields: [
+        (name: "Temperate", ground: (58, 94, 62), mark: (36, 64, 42), tones: [
+            ('W', (250, 232, 150)), ('X', (214, 190, 100)),
+            ('Y', (116, 122, 66)), ('Z', (80, 86, 46)),
+            ('N', (112, 84, 48)), ('O', (78, 58, 36)), ('E', (86, 112, 66)),
+            ('P', (92, 88, 54)), ('Q', (62, 60, 40)),
+            ('R', (62, 112, 150)), ('T', (44, 84, 122)),
+        ]),
+        (name: "Desert", ground: (176, 140, 84), mark: (128, 98, 56), tones: [
+            ('W', (252, 236, 164)), ('X', (220, 194, 116)),
+            ('Y', (214, 184, 92)), ('Z', (166, 134, 56)),
+            ('N', (124, 84, 52)), ('O', (88, 58, 38)), ('E', (106, 120, 70)),
+            ('P', (150, 112, 66)), ('Q', (108, 80, 46)),
+            ('s', (208, 174, 114)), ('t', (156, 120, 70)),
+        ]),
+        (name: "Penal colony", ground: (92, 94, 104), mark: (60, 62, 72), tones: [
+            ('W', (196, 190, 150)), ('X', (146, 140, 108)),
+            ('Y', (134, 130, 92)), ('Z', (92, 88, 60)),
+            ('N', (104, 78, 58)), ('O', (68, 50, 38)), ('E', (86, 110, 72)),
+            ('P', (100, 90, 80)), ('Q', (66, 60, 54)),
+        ]),
+        (name: "Jungle", ground: (30, 80, 68), mark: (16, 52, 48), tones: [
+            ('W', (232, 236, 150)), ('X', (180, 188, 100)),
+            ('Y', (92, 116, 60)), ('Z', (56, 80, 42)),
+            ('N', (104, 80, 46)), ('O', (70, 54, 34)), ('E', (74, 104, 58)),
+            ('P', (70, 82, 52)), ('Q', (44, 56, 38)),
+        ]),
+        (name: "Volcanic", ground: (86, 58, 56), mark: (52, 34, 36), tones: [
+            ('W', (250, 224, 160)), ('X', (208, 170, 112)),
+            ('Y', (134, 104, 64)), ('Z', (90, 66, 42)),
+            ('N', (118, 94, 58)), ('O', (78, 60, 38)), ('E', (92, 106, 62)),
+            ('P', (102, 80, 66)), ('Q', (68, 50, 44)),
+        ]),
+        (name: "Ice moon", ground: (92, 116, 140), mark: (62, 82, 106), tones: [
+            ('G', (72, 74, 70)), ('M', (46, 48, 48)),
+            ('F', (168, 192, 210)), ('H', (136, 162, 186)), ('J', (222, 236, 244)), ('K', (70, 98, 128)),
+            ('W', (248, 240, 190)), ('X', (204, 200, 156)),
+            ('Y', (138, 142, 112)), ('Z', (96, 100, 76)),
+            ('N', (112, 90, 62)), ('O', (76, 60, 44)), ('E', (82, 112, 76)),
+            ('P', (104, 102, 98)), ('Q', (72, 70, 68)),
+        ]),
+        (name: "Asteroid belt", ground: (78, 74, 80), mark: (52, 49, 56), tones: [
+            ('U', (14, 16, 30)), ('V', (112, 116, 142)),
+            ('F', (128, 118, 112)), ('H', (98, 90, 86)), ('K', (64, 60, 64)),
+            ('W', (248, 236, 190)), ('X', (200, 188, 146)),
+            ('Y', (126, 114, 78)), ('Z', (88, 78, 54)),
+            ('N', (108, 82, 54)), ('O', (74, 56, 38)), ('E', (84, 108, 66)),
+            ('P', (94, 82, 70)), ('Q', (64, 56, 50)),
+        ]),
+    ],
+    // Race sets the fur, by the letters its parts have in the cat's sprites. A
+    // part a race has no colour for doesn't show.
+    //   1 5, 4 6  the left and the right ear, tip and foot; 9, 0 inside them
+    //   2         what makes both ears wide
+    //   f m l r   the brow, its marks, and the sides of the face
+    //   z g       the muzzle and the chin
+    //   b p       the body and arms, and the paws
+    //   w y h     the tail, its ring and its tip
+    //   7         a ruff, and what makes the tail thick
+    races: [
+        (name: "Orange", eyes: (60, 160, 70), fur: [
+            ((240, 140, 40), "lrbw"),
+            ((200, 95, 20), "1546fmyh"),
+            ((255, 214, 160), "zgp"),
+            ((240, 130, 140), "90"),
+        ]),
+        (name: "Siamese", eyes: (70, 150, 255), fur: [
+            ((238, 220, 190), "lrbg"),
+            ((84, 58, 48), "1546fzmpwyh"),
+            ((240, 130, 140), "90"),
+        ]),
+        (name: "Maine Coon", eyes: (230, 190, 60), fur: [
+            ((134, 96, 62), "lrb"),
+            ((74, 50, 34), "1546fmyh"),
+            ((176, 138, 96), "zgp7w"),
+            ((240, 130, 140), "90"),
+        ]),
+        (name: "Void", eyes: (250, 220, 40), fur: [
+            ((34, 32, 46), "lrbfzgpm"),
+            ((56, 50, 76), "1546wyh"),
+            ((240, 130, 140), "90"),
+        ]),
+        (name: "Tuxedo", eyes: (90, 220, 120), fur: [
+            ((56, 56, 68), "lrbfm"),
+            ((40, 40, 50), "1546wy"),
+            ((240, 240, 244), "zgph"),
+            ((240, 130, 140), "90"),
+        ]),
+        (name: "Calico", eyes: (90, 190, 80), fur: [
+            ((248, 240, 226), "fzgbp"),
+            ((232, 132, 48), "15lmwyh"),
+            ((58, 48, 50), "46r"),
+            ((240, 130, 140), "90"),
+        ]),
+        (name: "Sphynx", eyes: (40, 110, 180), fur: [
+            ((218, 152, 138), "lrbzgpwh"),
+            ((178, 108, 102), "15462fmy"),
+            ((240, 130, 140), "90"),
+        ]),
+        (name: "Persian", eyes: (240, 150, 40), fur: [
+            ((214, 214, 224), "lrbfgp56wh"),
+            ((240, 240, 246), "7"),
+            ((190, 190, 206), "14"),
+            ((170, 170, 188), "zmy"),
+            ((240, 130, 140), "90"),
+        ]),
+        (name: "Stray", eyes: (200, 210, 90), fur: [
+            ((126, 128, 116), "lrbzgw"),
+            ((80, 82, 74), "156fmyh"),
+            ((186, 186, 172), "p"),
+            ((240, 130, 140), "9"),
+        ]),
+    ],
+    // Player colour sets the suit, and marks everything that trader owns.
+    suits: [
+        (name: "Red", colour: (220, 70, 60)),
+        (name: "Blue", colour: (70, 130, 230)),
+        (name: "Green", colour: (80, 180, 90)),
+        (name: "Purple", colour: (190, 90, 210)),
+    ],
+    // A job colours its humans' overalls and its plots' icon and output dots.
+    // The order is the order of the job icons. A hat's crown is o, its brim b and
+    // its lamp i: a straw hat, a hard hat, a miner's helmet with its lamp lit, and
+    // a cap without a brim.
+    jobs: [
+        (name: "Rations", colour: (90, 200, 90), hat: [((226, 196, 110), "oi"), ((200, 166, 84), "b")]),
+        (name: "Power", colour: (250, 220, 80), hat: [((250, 220, 80), "oi"), ((214, 180, 50), "b")]),
+        (name: "Alloy", colour: (170, 180, 195), hat: [((120, 130, 148), "o"), ((90, 98, 114), "b"), ((255, 240, 170), "i")]),
+        (name: "Nepeta", colour: (190, 120, 220), hat: [((236, 236, 244), "oi")]),
+    ],
+    // The colony base on the map, by the letters of its sprite.
+    port: [
+        // The small domes: lit, plain and in shadow.
+        ('i', (214, 218, 226)),
+        ('h', (176, 182, 194)),
+        ('j', (128, 134, 150)),
+        // The glass dome, the same.
+        ('q', (190, 232, 240)),
+        ('g', (120, 196, 214)),
+        ('v', (70, 130, 150)),
+        // Windows, the door, the ground it stands on, and the light on its mast.
+        ('l', (255, 214, 110)),
+        ('d', (40, 42, 52)),
+        ('p', (62, 66, 78)),
+        ('r', (220, 90, 60)),
+        // The Penal colony's wall, lit and in shadow, its gate, and the tower's lamp.
+        ('a', (190, 180, 156)),
+        ('b', (138, 128, 108)),
+        ('k', (84, 60, 46)),
+        ('o', (250, 232, 150)),
+    ],
+    // The sand over a buried plot, lit and in shadow.
+    dune: [
+        ('c', (222, 188, 126)),
+        ('u', (148, 112, 64)),
+    ],
+    // The bowl of who had soup, and the soup.
+    bowl: [
+        ('4', (236, 226, 200)),
+        ('x', (150, 84, 160)),
+    ],
+    // What else covers plots: a creeper's leaves and its stem, and lava that glows,
+    // that is hot, and its crust.
+    cover: [
+        ('e', (110, 186, 74)),
+        ('y', (58, 128, 54)),
+        ('w', (252, 186, 74)),
+        ('n', (228, 92, 38)),
+        ('z', (64, 30, 30)),
+    ],
+    // The store in the auction hall: its boards, their lit edges, and the dark
+    // behind the crates.
+    store: [
+        ('v', (120, 86, 62)),
+        ('u', (168, 124, 88)),
+        ('d', (46, 50, 62)),
+    ],
+    // The bubble over a plot whose human plots: its dots, and what it is in each
+    // mood from uneasy on.
+    whisper: (
+        dots: (40, 42, 52),
+        moods: ((236, 236, 244), (250, 200, 70), (232, 84, 70)),
+    ),
+    // The salvage beacon: its mast, and its lamp on and off. Nobody's suit.
+    beacon: (mast: (170, 178, 192), lit: (130, 250, 236), dark: (54, 96, 104)),
+    // What happens to the colony. Each pair is the ground and the marks on it.
+    scenes: (
+        // The raiders' ships: hull, windows, fins, inside of the ears, feet, engine.
+        raider: [
+            ('h', (74, 66, 92)), ('w', (240, 90, 70)), ('f', (54, 48, 70)),
+            ('i', (120, 50, 60)), ('d', (46, 40, 58)), ('e', (240, 120, 60)),
+        ],
+        // A crate of Alloy, a sign and its stick, a mug of milk, and a rock, lit and in
+        // shadow.
+        props: [
+            ('c', (170, 180, 195)), ('d', (120, 130, 148)),
+            ('s', (236, 236, 244)), ('p', (120, 86, 62)), ('m', (250, 250, 244)),
+            ('k', (150, 140, 138)), ('q', (106, 97, 98)),
+        ],
+    ),
+    // What a hunt leaves: dust, and a tin with its lid and its label.
+    hunt: [
+        ('d', (222, 212, 184)),
+        ('t', (170, 178, 192)),
+        ('l', (226, 232, 240)),
+        ('r', (90, 200, 90)),
+    ],
+    // The ship that lands the traders and leaves them: hull, window, the ear
+    // fins and their insides, a hatch, and the engine's glow.
+    ship: [
+        ('h', (196, 202, 214)),
+        ('w', (120, 196, 214)),
+        ('f', (150, 156, 172)),
+        ('i', (240, 130, 140)),
+        ('d', (110, 116, 132)),
+        ('e', (240, 120, 60)),
+    ],
+    // The auction hall. Light enough for the darkest fur, dark enough for text.
+    hall: (
+        floor: (84, 78, 92),
+        seam: (92, 86, 101),
+        edge: (58, 53, 66),
+        sells: (226, 92, 78),
+        buys: (104, 196, 110),
+        clock: (236, 220, 150),
+        text: (232, 228, 220),
+    ),
+    // The base from the inside, by the letters it is drawn in. Capitals and
+    // digits are floors and walls, small letters what stands in the rooms.
+    base: [
+        ('W', (70, 76, 92)),    // walls
+        ('E', (150, 158, 174)), // their edges, and the rails of the stalls
+        ('F', (104, 108, 122)), // the corridor
+        ('S', (90, 94, 108)),   // its seams
+        ('X', (120, 126, 90)),  // the ways out
+        ('1', (61, 109, 69)),   // the outfitters', in the order of the jobs
+        ('2', (128, 117, 64)),
+        ('3', (94, 101, 113)),
+        ('4', (103, 75, 123)),
+        ('V', (150, 176, 176)), // The Vet's
+        ('D', (92, 86, 96)),    // the Depot's
+        ('O', (72, 92, 112)),   // the Survey Office's
+        ('M', (96, 72, 58)),    // the Milk Bar's
+        ('I', (52, 56, 68)),    // a room with the lights off
+        ('B', (52, 60, 78)),    // a stall, and the straw in an empty one
+        ('Z', (196, 168, 96)),
+        ('T', (236, 238, 244)), // names and prices
+        ('y', (236, 200, 80)),  // stripes nobody is to cross
+        ('d', (46, 50, 62)),    // dark boards and frames
+        ('w', (230, 236, 240)), // enamel
+        ('a', (190, 200, 214)), // steel, lit and in shadow
+        ('g', (120, 130, 146)),
+        ('r', (220, 70, 60)),   // a cross, and a light
+        ('n', (46, 104, 70)),   // a screen and what shows on it
+        ('l', (120, 230, 140)),
+        ('u', (168, 124, 88)),  // the bar, and its front
+        ('v', (120, 86, 62)),
+        ('m', (250, 250, 244)), // milk
+    ],
+    // The title and the choices before a game: deep space, its stars, the
+    // name, the spark of the parade's prod, the wood it carries, what is marked in a
+    // menu and what isn't, and the inside of the settings' box.
+    menu: (
+        space: (16, 20, 52),
+        stars: (180, 188, 224),
+        title: (240, 140, 40),
+        spark: (210, 240, 255),
+        wood: (96, 64, 44),
+        prompt: (232, 228, 220),
+        dim: (120, 128, 176),
+        panel: (30, 36, 82),
+    ),
+    // Where people wait for a game to begin: a cushion's tassels, a leaf and its veins,
+    // wood, steel, milk and bristles, and a fish with its eye.
+    lounge: [
+        ('t', (240, 200, 110)),
+        ('g', (90, 200, 90)),
+        ('d', (60, 140, 62)),
+        ('w', (150, 104, 70)),
+        ('l', (204, 214, 228)),
+        ('m', (232, 228, 220)),
+        ('f', (240, 140, 40)),
+        ('k', (40, 40, 44)),
+    ],
+    // The summary between rounds. Each trader's lines are in their suit.
+    summary: (
+        floor: (0, 0, 0),
+        title: (236, 224, 110),
+        // The winner's, in the final standings: gold and its stones.
+        crown: [
+            ('y', (246, 206, 84)),
+            ('r', (255, 60, 50)),
+        ],
+    ),
+    // The manual: its pages, their edges, the fold between them, the cover, and
+    // what is printed: text, headings and the page numbers.
+    book: (
+        paper: (236, 226, 200),
+        edge: (206, 190, 156),
+        fold: (176, 158, 126),
+        cover: (104, 44, 40),
+        gilt: (226, 184, 96),
+        ink: (52, 44, 44),
+        heading: (168, 52, 44),
+        faint: (150, 132, 108),
+    ),
+    // A human. They come in several looks, mixed so that no two in a row are
+    // much alike. Their overalls take the colour of their job, once they have one.
+    human: (
+        looks: [
+            (hair: (96, 64, 44), skin: (222, 178, 146)),
+            (hair: (44, 38, 40), skin: (124, 84, 62)),
+            (hair: (206, 160, 86), skin: (240, 206, 178)),
+            (hair: (150, 146, 144), skin: (166, 116, 84)),
+            (hair: (164, 78, 40), skin: (232, 188, 160)),
+            (hair: (58, 44, 44), skin: (196, 146, 108)),
+        ],
+        overalls: (150, 146, 140),
+        // What The Vet fits: metal, its joints, and an eye. A plot wears the
+        // same where one works.
+        steel: (204, 214, 228),
+        joint: (96, 106, 124),
+        lens: (255, 60, 50),
+    ),
+    // How the cats came to run things, in the intro and at the front of the manual.
+    story: (
+        // The machine: steel and its shade, seams, glass, the lens in its ring with the
+        // light on it, and four lamps.
+        machine: [
+            ('s', (204, 214, 228)), ('h', (150, 160, 178)), ('k', (96, 106, 124)),
+            ('g', (10, 26, 22)), ('r', (30, 26, 34)), ('l', (255, 60, 50)), ('i', (255, 170, 150)),
+            ('1', (120, 230, 140)), ('2', (250, 220, 80)), ('3', (250, 220, 80)), ('4', (120, 230, 140)),
+        ],
+        // Its glass, what it writes in, and a slide for its lens.
+        screen: (10, 26, 22),
+        glow: (120, 230, 140),
+        slide: (232, 216, 206),
+        // The office it stands in.
+        office: (wall: (70, 76, 92), seam: (84, 90, 108), floor: (104, 108, 122), edge: (58, 62, 76)),
+        // What a cat stands before in a photograph, and the stamp of whoever will do.
+        backdrop: (150, 166, 150),
+        approved: (46, 130, 70),
+        // Whoever works in the office: their eyes, trousers and shoes, and then what differs.
+        clerk: [('e', (40, 40, 48)), ('p', (62, 66, 92)), ('k', (40, 40, 48))],
+        shirts: [(214, 222, 236), (180, 206, 190), (226, 204, 170), (200, 190, 226)],
+        ties: [(190, 70, 70), (70, 110, 90), (90, 70, 130)],
+        // A mouse and its eye, a parasite, and all that is pink. Then a dog, a crow, a
+        // cardboard box with its shade and its print, the Earth, and what is outside the
+        // office.
+        props: [
+            ('m', (170, 164, 168)), ('k', (30, 24, 24)), ('t', (240, 130, 140)),
+            ('p', (150, 84, 160)), ('q', (186, 126, 190)), ('r', (92, 46, 110)),
+            ('a', (150, 96, 54)), ('b', (196, 142, 84)), ('e', (236, 226, 200)),
+            ('c', (52, 54, 72)), ('d', (80, 84, 110)), ('w', (250, 240, 200)), ('y', (226, 170, 70)),
+            ('x', (206, 164, 110)), ('z', (170, 130, 84)), ('j', (120, 88, 56)),
+            ('o', (52, 104, 176)), ('l', (84, 150, 84)), ('g', (52, 104, 62)),
+            ('1', (150, 190, 220)), ('2', (96, 112, 140)), ('3', (250, 220, 120)), ('4', (58, 62, 76)),
+        ],
+    ),
+    nose: (240, 130, 140),
+    boots: (40, 40, 48),
+)

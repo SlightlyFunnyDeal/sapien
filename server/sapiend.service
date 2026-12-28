@@ -1,0 +1,55 @@
+# The game server under systemd. CONTRIBUTING.md has the steps.
+
+[Unit]
+Description=S.A.P.I.E.N. game server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/sapiend --data ${STATE_DIRECTORY}
+Restart=on-failure
+RestartSec=2
+# Told to stop, it takes no new games and ends with the last of those that run.
+TimeoutStopSec=2h
+
+# A user that exists only while it runs, and /var/lib/sapiend for its key and the
+# finished games, which is all it can write to.
+DynamicUser=yes
+StateDirectory=sapiend
+StateDirectoryMode=0700
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+ProtectProc=invisible
+ProcSubset=pid
+
+# It answers on one port above 1024 and starts no other program.
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+NoExecPaths=/
+ExecPaths=/usr/local/bin/sapiend /usr/lib /usr/lib64 /lib /lib64
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+
+# 60 games take 22 MB.
+MemoryMax=512M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

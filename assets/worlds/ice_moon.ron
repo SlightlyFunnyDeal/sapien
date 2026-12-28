@@ -1,0 +1,32 @@
+// The Ice moon, where nothing works in the cold for less than twice the Power.
+// `temperate.ron` says what each value is.
+(
+    id: IceMoon,
+    // In a crater, away from the middle.
+    port: (2, 3),
+    rivers: [],
+    // Vents, which keep the land round them warm.
+    oases: 5,
+    hills: 10,
+    mixed: 8,
+    richness: [0, 0, 1, 1, 2, 3, 4],
+    events: [
+        (SolarFlare, 4),
+        (CropBlight, 2),
+        (GravityQuake, 3),
+        (RaiderFleet, 2),
+        (SupplyShuttle, 2),
+        (HumanHoliday, 2),
+        (UnionDrive, 2),
+        // Its own disaster.
+        (DeepFreeze, 1),
+    ],
+    changes: (
+        // Rations, Power, Alloy, Nepeta.
+        power: Some((2, 0, 2, 2)),
+        // The vent's plot and the four next to it.
+        warmth: Some(1),
+        // Nobody likes the cold.
+        unrest: Some(700),
+    ),
+)

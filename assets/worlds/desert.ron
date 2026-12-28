@@ -1,0 +1,27 @@
+// Desert, where Power is easy and food is not. `temperate.ron` says what each
+// value is.
+(
+    id: Desert,
+    // At the right edge, so half of the map is a long walk.
+    port: (8, 2),
+    rivers: [],
+    oases: 5,
+    hills: 8,
+    mixed: 8,
+    richness: [0, 0, 1, 1, 2, 3, 4],
+    events: [
+        (SolarFlare, 5),
+        (CropBlight, 1),
+        (GravityQuake, 3),
+        (RaiderFleet, 2),
+        (SupplyShuttle, 2),
+        (HumanHoliday, 2),
+        (UnionDrive, 2),
+        // Its own disaster, in about one game of nine rounds in two.
+        (Sandstorm, 1),
+    ],
+    changes: (
+        // Rations, Power, Alloy, Nepeta.
+        grows: Some((0, 1, 0, 0)),
+    ),
+)

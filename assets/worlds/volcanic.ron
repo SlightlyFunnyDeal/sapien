@@ -1,0 +1,32 @@
+// Volcanic, which is rich in Alloy and does not keep still. `temperate.ron` says what
+// each value is.
+(
+    id: Volcanic,
+    // On the rim, at the top edge.
+    port: (4, 0),
+    rivers: [],
+    // Hot springs.
+    oases: 10,
+    hills: 12,
+    mixed: 8,
+    richness: [0, 0, 1, 1, 2, 3, 4],
+    events: [
+        (SolarFlare, 4),
+        (CropBlight, 2),
+        (GravityQuake, 3),
+        (RaiderFleet, 2),
+        (SupplyShuttle, 2),
+        (HumanHoliday, 2),
+        (UnionDrive, 2),
+        // Its own disaster, about once in a game of nine rounds. The others' come half as
+        // often.
+        (Eruption, 2),
+    ],
+    changes: (
+        // Rations, Power, Alloy, Nepeta.
+        grows: Some((0, 0, 1, 0)),
+        // With little Nepeta about, few have soup and more get away, so one counts for
+        // less, in percent.
+        escapee: Some(85),
+    ),
+)

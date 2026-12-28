@@ -1,0 +1,31 @@
+// The Penal colony, where humans are cheap and already uneasy. `temperate.ron`
+// says what each value is.
+(
+    id: PenalColony,
+    // In a corner, with the sky over it free for ships.
+    port: (0, 4),
+    // The land is Temperate's. Its people are what is different.
+    rivers: [(1, 3), (5, 7)],
+    oases: 0,
+    hills: 10,
+    mixed: 8,
+    richness: [0, 0, 1, 1, 2, 3, 4],
+    events: [
+        (SolarFlare, 4),
+        (CropBlight, 2),
+        (GravityQuake, 3),
+        (RaiderFleet, 2),
+        (SupplyShuttle, 2),
+        (HumanHoliday, 1),
+        (UnionDrive, 3),
+        // Its own disaster, in about two games of nine rounds in five: one that is
+        // due after an uprising waits at the bottom.
+        (Jailbreak, 1),
+    ],
+    changes: (
+        human_price: Some(40),
+        unrest: Some(2500),
+        // They come cheaper, and count for less, in percent.
+        escapee: Some(75),
+    ),
+)

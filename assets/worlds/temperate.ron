@@ -1,0 +1,30 @@
+// Temperate, where traders learn. A plot is (column, row), counted from 0 at
+// the top left of 9 columns and 5 rows.
+(
+    id: Temperate,
+    port: (4, 2),
+    // Each river runs straight down a column somewhere in its range, and
+    // makes all five of its plots Fertile. One runs on each side of the port.
+    rivers: [(1, 3), (5, 7)],
+    // Scattered over the rest: ponds, which are Fertile too, and mounds. What is
+    // left is Flat.
+    oases: 0,
+    hills: 10,
+    mixed: 8,
+    // Each plot's Nepeta richness is one of these.
+    richness: [0, 0, 1, 1, 2, 3, 4],
+    // The deck of what happens to the colony, one card a round. A game of nine
+    // rounds goes through half of it.
+    events: [
+        (SolarFlare, 4),
+        (CropBlight, 2),
+        (GravityQuake, 3),
+        (RaiderFleet, 2),
+        (SupplyShuttle, 2),
+        (HumanHoliday, 2),
+        (UnionDrive, 2),
+        (Flood, 1),
+    ],
+    // What the rules have otherwise here.
+    changes: (),
+)

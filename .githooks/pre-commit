@@ -1,0 +1,15 @@
+#!/bin/sh
+# Formats staged markdown with the biome CI checks with. Enable with:
+#   git config core.hooksPath .githooks
+set -eu
+
+staged() { git diff --cached --name-only -z --diff-filter=ACMR -- '*.md'; }
+[ -n "$(staged | tr -d '\0')" ] || exit 0
+
+if ! command -v npx >/dev/null 2>&1; then
+  echo "pre-commit: npx not found, markdown left unformatted" >&2
+  exit 0
+fi
+
+staged | xargs -0 npx -y @biomejs/biome@2.6.10 format --write --no-errors-on-unmatched
+staged | xargs -0 git add

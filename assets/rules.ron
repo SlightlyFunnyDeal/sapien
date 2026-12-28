@@ -1,0 +1,389 @@
+// Every number the rules use. Distances are in 1/256 of a pixel and times are
+// in ticks, of which there are 20 a second.
+(
+    // 36 pixels a second, 4 seconds across the world: 36 * 256 / 20, rounded.
+    walk_speed: 461,
+    // What each trader starts with. Their goods are the market's business.
+    credits: 700,
+    // How many worlds a game goes to, one after another, and how many rounds it has on each.
+    worlds: 1,
+    rounds: 9,
+    // Whether Nepeta is grown. Without it there is nothing to survey and nobody to equip.
+    has_nepeta: true,
+    // What the modes put in place of the numbers here.
+    modes: (
+        quick: (
+            rounds: 5,
+            has_nepeta: false,
+            // How much of what a race has more or less at the start counts, in percent:
+            // there is less time to make up for it.
+            purse: 50,
+            // The Tuxedo's interest, in percent.
+            interest: 4,
+            // Alloy: its base price and the spare demand for it.
+            alloy: (41, 17),
+            // The humans have less time as well, so they come restless and mind more, and one
+            // who gets away counts for more, in percent.
+            unrest: 1500,
+            human: 66,
+            escapee: 110,
+            // A colony comes to less in five rounds.
+            grades: (8800, 9700, 10700),
+        ),
+        campaign: (
+            worlds: 3,
+            // Over three worlds what the humans come to evens out, so one who gets away counts
+            // for a little more, in percent.
+            escapee: 125,
+        ),
+    ),
+    // The ship lands with the traders before the first table, and leaves after
+    // it. A lone person can skip either with Space.
+    opening: (
+        flight_ticks: 160,
+        walk_ticks: 180,
+        departure_ticks: 140,
+    ),
+    standings: (
+        // What a plot and a human at work count for, in credits.
+        plot: 250,
+        human: 60,
+        // What each upgrade of that human adds.
+        upgrades: (60, 90, 120),
+        // What one who got away counts for, for the humans.
+        escapee: 600,
+        // How long several people have to read a summary, a report, an event or a harvest.
+        read_ticks: 400,
+        // What the colony has to be worth at the end for each better verdict.
+        grades: (13500, 16000, 19000),
+    ),
+    rush: (
+        ticks: 200,
+        // How long a held key takes from one plot to the next.
+        step_ticks: 5,
+        // How long after the first claim on a plot another counts as level.
+        claim_ticks: 10,
+    ),
+    turn: (
+        ticks: 900,
+        // For a trader whose cat went unfed.
+        short_ticks: 500,
+        // How long the clock waits for the first key.
+        wait_ticks: 100,
+        human_price: 80,
+        outfit_price: 25,
+        survey_price: 20,
+        // What The Vet takes for each of a human's visits, in units of Alloy.
+        upgrade_alloy: (3, 5, 7),
+        tip_price: 40,
+        // The most the Milk Bar pays, for each second left.
+        milk_bar: 4,
+        // Humans in the Depot at first, and how many arrive each round.
+        depot: 12,
+        arrivals: 2,
+        // One more arrives for this much Alloy in the port, up to so many.
+        alloy_per_arrival: 4,
+        most_arrivals: 6,
+        // What the port's shuttles burn each round.
+        port_alloy: 6,
+    ),
+    production: (
+        // What a plot makes of Rations, Power and Alloy. Its Nepeta is its
+        // richness.
+        fertile: (4, 1, 1),
+        flat: (1, 4, 1),
+        hills: (1, 1, 4),
+        mixed: (2, 2, 2),
+        // What every plot makes more, by its job. Some worlds change it.
+        grows: (0, 0, 0, 0),
+        // How much Power a plot takes, by its job. Some worlds change it, and what
+        // follows.
+        power: (1, 0, 1, 1),
+        // How far Fertile land keeps plots warm, which then take none.
+        warmth: None,
+        // What any plot makes of Rations in a greenhouse.
+        greenhouse: None,
+        // One more on each, for this many working plots on one job.
+        crew: 3,
+        // What a human makes on top for each upgrade.
+        upgrade: 1,
+        // And what one who works late does, for that round.
+        overwork: 2,
+        luck: (-1, 0, 0, 0, 1),
+        dot_ticks: 8,
+        // How long the last unit stays up among bots. People take their time.
+        linger_ticks: 30,
+    ),
+    // What the humans mind, in hundredths of a point of Unrest. The number is
+    // never shown. Chances are in per mille.
+    unrest: (
+        // As a game begins, and some worlds begin with more.
+        start: 0,
+        // Each round, for each human at work, each unfed and each plot without
+        // Power.
+        human: 50,
+        unfed: 300,
+        unpowered: 200,
+        // At once, for each plot overworked, and off again for a plotter
+        // inspected.
+        overwork: 300,
+        calmed: 400,
+        incite: 500,
+        // Off, for each human who has soup as a round opens.
+        soup: 50,
+        // Where they turn uneasy, angry and furious.
+        moods: (2500, 5000, 7500),
+        // How likely each is to start plotting, for each whole point. They do
+        // once uneasy.
+        plotting: 3,
+        // From uneasy on, for each trader with Alloy to miss.
+        theft: 500,
+        // From angry on, for one plot in the colony whose human plots.
+        sabotage: 500,
+        // How many plots from the cat whose turn it is a plotter is heard. Everyone
+        // hears all of them unless a world says otherwise.
+        earshot: None,
+    ),
+    // The humans rise as the turns would begin: past `from`, in hundredths of
+    // a point, and likelier by so much per mille for each point more. Then the
+    // traders hunt instead. Speeds are as `walk_speed`, distances in pixels.
+    uprising: (
+        from: 2500,
+        per_point: 12,
+        // How many of those at work who had no soup leave, in percent.
+        share: 50,
+        outbreak_ticks: 80,
+        hunt_ticks: 400,
+        dust_ticks: 30,
+        // 48 pixels a second for the cat, and 30 for the humans.
+        hunt_speed: 614,
+        run_speed: 384,
+        // One tick in so many, a human sets out for the side of the map.
+        dawdle: 50,
+        // How close a cat gets before they run round it.
+        scare: 14,
+        reach: 8,
+        catch_ticks: 6,
+        miss_ticks: 12,
+        // What one caught makes, and the most one who gets away takes.
+        rations: 2,
+        loot: 3,
+        // The Unrest it leaves, and what a human costs after it, in percent.
+        calm: 2000,
+        price: 200,
+        // Up to here, per mille, the Informant calls it slim, and then fair.
+        odds: (250, 500),
+    ),
+    // What happens to the whole colony, a card from the world's deck each round.
+    events: (
+        ticks: 100,
+        // What a Power plot makes more in a solar flare.
+        flare: 2,
+        // What is left of an Alloy plot's harvest in a gravity quake, in percent,
+        // and how many pairs of plots swap their Nepeta.
+        quake: 50,
+        shaken: 3,
+        // What each plot makes less on a holiday, and what it takes off Unrest,
+        // in hundredths of a point.
+        holiday: 1,
+        rest: 800,
+        // What a trader pays for each human at work when they have a union, and
+        // what each one unpaid adds to Unrest.
+        dues: 5,
+        unpaid: 300,
+        // How many plots at work a sandstorm buries.
+        buried: 2,
+        // How many plots side by side an eruption covers, and makes Hills of.
+        lava: 3,
+        // How far round the plot it hits a rock stops the others, and how rich in Nepeta
+        // that plot is from then on.
+        crash: 1,
+        crater: 4,
+    ),
+    // What happens to one trader as their turn begins, in so many turns of a
+    // thousand. The good ones never go to the leader and the bad ones never to last
+    // place. Each comes at most once a game.
+    incidents: (
+        chance: 250,
+        // How long it is read before a key counts.
+        read_ticks: 60,
+        good: [
+            (cause: Claim, gain: Credits(75)),
+            (cause: Audit, gain: Credits(60)),
+            (cause: Stare, gain: Credits(50)),
+            (cause: Crate, gain: Goods(Alloy, 2)),
+            (cause: Sunbeam, gain: Goods(Power, 3)),
+            (cause: Tin, gain: Goods(Rations, 3)),
+            (cause: Follower, gain: Human(Rations)),
+        ],
+        bad: [
+            (cause: Satellite, gain: Credits(-50)),
+            (cause: Vase, gain: Credits(-40)),
+            (cause: Airlock, gain: Credits(-35)),
+            (cause: Console, gain: Credits(-30)),
+            (cause: Gallop, gain: Credits(-25)),
+            (cause: Tasting, gain: Goods(Rations, -2)),
+            (cause: Converter, gain: Goods(Power, -2)),
+        ],
+    ),
+    // The salvage beacon.
+    beacon: (
+        one_in: 3,
+        within_ticks: 200,
+        credits: 100,
+    ),
+    market: (
+        // Rations, Power, Alloy, Nepeta. A price starts at its base and stays
+        // between the cheapest and the dearest. Spare demand comes on top of
+        // what the traders need. A good with a swing goes its own way, by up
+        // to that much a round.
+        goods: (
+            (base: 30, cheapest: 15, dearest: 120, spare_demand: 3, swing: 0, stock: 5, store: 12, store_buys: 60, is_off_world: false),
+            (base: 25, cheapest: 12, dearest: 100, spare_demand: 3, swing: 0, stock: 3, store: 12, store_buys: 60, is_off_world: false),
+            (base: 40, cheapest: 20, dearest: 160, spare_demand: 15, swing: 0, stock: 0, store: 12, store_buys: 60, is_off_world: false),
+            (base: 70, cheapest: 30, dearest: 140, spare_demand: 0, swing: 25, stock: 0, store: 0, store_buys: 80, is_off_world: true),
+        ),
+        // What the store charges, in percent of the market price.
+        store_sells: 140,
+        // The most units of a good the store takes from one trader in a round.
+        // An off-world buyer takes any number.
+        store_limit: 6,
+        declare_ticks: 80,
+        auction_ticks: 400,
+        // Ticks the clock loses at once while nobody moves and nothing sells.
+        idle_rush: 3,
+        // How long a line takes from the store's one price to the other.
+        crossing_ticks: 55,
+        // Ticks for each unit to change hands: at first, and after this many.
+        trade_ticks: 10,
+        quick_trade_ticks: 5,
+        quick_after: 4,
+        // The sale of a plot: one round in so many, from this round on.
+        sale: (
+            one_in: 3,
+            first_round: 2,
+            // The lowest bid, and how much more is in view at first.
+            opening: 160,
+            span: 240,
+            // A bid that beats the last by this much leaves this much time.
+            least_raise: 10,
+            last_call_ticks: 60,
+        ),
+    ),
+    // What each race is good at, in the order they are chosen from. What a race
+    // doesn't name is as usual.
+    races: (
+        // Orange: the mind they share is one trader's in one round of so many, for a
+        // turn this long in percent.
+        (mind: Some((one_in: 4, turn: 150))),
+        // Siamese: how much better the store's prices are for them, in percent.
+        (store: 10),
+        // Maine Coon: more units a plot, of Rations, Power, Alloy and Nepeta.
+        (grows: (0, 0, 1, 1)),
+        // Void.
+        (is_spared: true),
+        // Tuxedo.
+        (interest: Some((percent: 5, most: 75))),
+        // Calico: an outfit for a human without a job, and for one who had one.
+        (outfits: Some((first: 10, next: 0))),
+        // Sphynx.
+        (grows: (0, 1, 0, 0)),
+        // Persian: how fast they walk, in percent.
+        (purse: 400, walk: 80),
+        // Stray.
+        (purse: -275),
+    ),
+    // Worths are in percent of the market price, and appeals are compared with
+    // each other: a bot does what appeals most.
+    bots: (
+        look_ticks: 6,
+        whim: 6,
+        short_worth: 200,
+        react_ticks: 40,
+        stroll: 4,
+        hunch: 12,
+        trip_ticks: 250,
+        stock_ahead: 2,
+        soup: Some(50),
+        retrain_gain: 8,
+        outfit_rounds: 2,
+        land_rounds: 4,
+        land_share: 50,
+        haggle: 4,
+        tease: 2,
+        retreat: 7,
+        steward: (
+            fill_after: 0,
+            hoard: 0,
+            hoard_units: 0,
+            spare_worth: 75,
+            sell: 60,
+            ask_first: 120,
+            ask_last: 50,
+            provoke: 0,
+            overbid: 0,
+            needs: 180,
+            focus: 0,
+            patience: 10,
+            overwork: None,
+            calms: Everyone,
+            incites: false,
+        ),
+        monopolist: (
+            fill_after: 0,
+            hoard: 40,
+            hoard_units: 4,
+            spare_worth: 105,
+            sell: 20,
+            ask_first: 190,
+            ask_last: 45,
+            provoke: 0,
+            overbid: 0,
+            needs: 180,
+            focus: 20,
+            patience: 8,
+            overwork: Some(100),
+            calms: Own,
+            incites: false,
+        ),
+        agitator: (
+            fill_after: 35,
+            hoard: 0,
+            hoard_units: 0,
+            spare_worth: 75,
+            sell: 25,
+            ask_first: 160,
+            ask_last: 55,
+            provoke: 60,
+            overbid: 40,
+            needs: 160,
+            focus: 20,
+            patience: 14,
+            overwork: None,
+            calms: Nobody,
+            incites: true,
+        ),
+    ),
+    // What the bots do differently at the other difficulties: how often they
+    // look at an auction, how far their prices stray, how slow they are to get
+    // going in a land rush, how many rounds of work they pay for in a plot,
+    // how much they buy ahead, and how far from the best offer they haggle.
+    difficulty: (
+        lenient: (
+            look_ticks: 14,
+            whim: 18,
+            react_ticks: 90,
+            land_rounds: 6,
+            stock_ahead: 1,
+            haggle: 6,
+        ),
+        ruthless: (
+            look_ticks: 3,
+            whim: 2,
+            react_ticks: 16,
+            land_rounds: 2,
+            stock_ahead: 4,
+            haggle: 2,
+        ),
+    ),
+)

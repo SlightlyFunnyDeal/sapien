@@ -1,0 +1,33 @@
+// The Jungle, where everything grows and whispers don't carry. `temperate.ron` says
+// what each value is.
+(
+    id: Jungle,
+    // Beside a river, off the middle.
+    port: (2, 2),
+    rivers: [(3, 3), (6, 7)],
+    oases: 0,
+    hills: 10,
+    // Little of it is open, so Power is what one is short of.
+    mixed: 16,
+    richness: [0, 0, 2, 3, 3, 4, 4],
+    events: [
+        (SolarFlare, 3),
+        (CropBlight, 2),
+        (GravityQuake, 3),
+        (RaiderFleet, 2),
+        (SupplyShuttle, 2),
+        // Few plotters are ever stopped here, so the humans need the rest.
+        (HumanHoliday, 4),
+        (UnionDrive, 1),
+        // Its own disaster, in about one game of nine rounds in two.
+        (Overgrowth, 1),
+    ],
+    changes: (
+        // Rations, Power, Alloy, Nepeta.
+        grows: Some((1, 0, 0, 0)),
+        // To the plots next to a plotter's.
+        earshot: Some(1),
+        // More of them have soup and stay, so one who gets away counts for more, in percent.
+        escapee: Some(110),
+    ),
+)

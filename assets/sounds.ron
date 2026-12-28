@@ -1,0 +1,256 @@
+// The sound effects, as notes for the synthesizer. An effect is one or more
+// voices played together, each as in tunes.ron, with lengths in milliseconds.
+// A > between two pitches glides from one to the other. Volumes go from 0 to
+// 1, with room to spare for others at the same time.
+(
+    // A choice, a setting or a box on the map moved, or the sound came on.
+    move: [(wave: Square, volume: 0.06, decay: 0.03, sustain: 0, width: 0.25, notes: "494:25")],
+    // Something was chosen or opened, and something was closed.
+    choose: [(wave: Square, volume: 0.07, decay: 0.05, sustain: 0, width: 0.25, notes: "660:35 880:60")],
+    back: [(wave: Square, volume: 0.07, decay: 0.05, sustain: 0, width: 0.25, notes: "880:35 660:60")],
+    // The title, and then the last choice, was left.
+    launch: [
+        (wave: Triangle, volume: 0.27, decay: 0.2, sustain: 0, notes: "262:70 392:70 523:220"),
+        (wave: Square, volume: 0.05, decay: 0.15, sustain: 0, width: 0.25, notes: "523:70 784:70 1047:220"),
+    ],
+    // The manual turned a page.
+    page: [(wave: Noise, volume: 0.1, decay: 0.3, sustain: 0, cutoff: Some(3500), notes: "2500>6500:70 6500>3000:80")],
+    // Each race's own call, and how high it speaks. Its turn starts, or it is
+    // looked at in the choice of a race.
+    cats: (
+        // Orange.
+        (pitch: 1.0, call: [(wave: Square, volume: 0.17, decay: 1.2, sustain: 0.7, width: 0.22, cutoff: Some(2300), notes: "330>620:70 620>700:90 700>390:230")]),
+        // Siamese, which has more to say.
+        (pitch: 1.25, call: [(wave: Square, volume: 0.17, decay: 1.2, sustain: 0.7, width: 0.22, cutoff: Some(2300), notes: "330>620:60 620>560:60 560>740:80 740>520:90 520>690:70 690>400:220")]),
+        // Maine Coon.
+        (pitch: 0.62, call: [(wave: Square, volume: 0.17, decay: 1.2, sustain: 0.7, width: 0.22, cutoff: Some(2300), notes: "330>620:70 620>700:90 700>390:230")]),
+        // Void.
+        (pitch: 0.85, call: [(wave: Square, volume: 0.14, decay: 1.2, sustain: 0.7, width: 0.22, cutoff: Some(2300), notes: "500>300:320")]),
+        // Tuxedo.
+        (pitch: 1.05, call: [(wave: Square, volume: 0.17, decay: 1.2, sustain: 0.7, width: 0.22, cutoff: Some(2300), notes: "420>560:60 560>470:130")]),
+        // Calico.
+        (pitch: 1.15, call: [(wave: Square, volume: 0.17, decay: 1.2, sustain: 0.7, width: 0.22, cutoff: Some(2300), notes: "330>700:60 700>450:80 450>680:60 680>390:180")]),
+        // Sphynx.
+        (pitch: 1.5, call: [(wave: Square, volume: 0.14, decay: 1.2, sustain: 0.7, width: 0.22, cutoff: Some(2300), notes: "500>640:200 640>420:160")]),
+        // Persian, in no hurry.
+        (pitch: 0.95, call: [(wave: Square, volume: 0.17, decay: 1.2, sustain: 0.7, width: 0.22, cutoff: Some(2300), notes: "390>640:200 640>330:480")]),
+        // Stray.
+        (pitch: 0.9, call: [(wave: Square, volume: 0.17, decay: 1.2, sustain: 0.7, width: 0.22, cutoff: Some(2300), notes: "330>520:50 520>300:120")]),
+    ),
+    // Not possible. A grumble, as high as the cat's voice.
+    refuse: [(wave: Square, volume: 0.18, decay: 1, sustain: 0.7, width: 0.3, cutoff: Some(1300), notes: "300>330:60 330>190:200")],
+    // A cat's paw, and the boot of a human behind it.
+    step: [(wave: Noise, volume: 0.16, decay: 0.02, sustain: 0, cutoff: Some(1500), notes: "2600:22")],
+    boot: [
+        (wave: Noise, volume: 0.13, decay: 0.03, sustain: 0, cutoff: Some(600), notes: "700:40"),
+        (wave: Triangle, volume: 0.16, decay: 0.04, sustain: 0, notes: "95>70:45"),
+    ],
+    // A cat came into the base, and one went out.
+    go_in: [(wave: Noise, volume: 0.17, decay: 0.4, sustain: 0, cutoff: Some(2200), notes: "3200>700:170")],
+    go_out: [(wave: Noise, volume: 0.17, decay: 0.4, sustain: 0, cutoff: Some(2200), notes: "700>3200:170")],
+    // The Depot: a till, and a stall that opens.
+    buy: [
+        (wave: Triangle, volume: 0.28, decay: 0.12, sustain: 0, notes: "988:40 1319:150"),
+        (wave: Noise, volume: 0.05, decay: 0.02, sustain: 0, notes: "6000:25"),
+    ],
+    // An Outfitter: two buckles, and it fits.
+    equip: [
+        (wave: Noise, volume: 0.2, decay: 0.03, sustain: 0, cutoff: Some(4000), notes: "3500:30 -:50 2500:45"),
+        (wave: Triangle, volume: 0.24, decay: 0.1, sustain: 0, notes: "-:80 330:60 494:120"),
+    ],
+    // The Vet: a saw, sparks, and it is done.
+    upgrade: [
+        (wave: Sawtooth, volume: 0.13, decay: 9, sustain: 1, cutoff: Some(1600), notes: "70>210:180 210>150:260 150>260:120"),
+        (wave: Noise, volume: 0.09, decay: 0.05, sustain: 0, notes: "-:120 5200:60 -:40 6400:50 -:60 5200:80"),
+        (wave: Triangle, volume: 0.24, decay: 0.12, sustain: 0, notes: "-:590 659:60 988:160"),
+    ],
+    // The Survey Office: an instrument that wakes up.
+    survey: [(wave: Square, volume: 0.08, decay: 0.08, sustain: 0, width: 0.25, notes: "880:35 -:35 1175:35 -:35 1568:90")],
+    // Someone did something on a plot.
+    place: [
+        (wave: Noise, volume: 0.18, decay: 0.06, sustain: 0, notes: "900:60 400:90"),
+        (wave: Triangle, volume: 0.17, decay: 0.1, sustain: 0, notes: "196>98:130"),
+    ],
+    // Someone has a human work late: a clock that is put back.
+    overwork: [
+        (wave: Noise, volume: 0.17, decay: 0.03, sustain: 0, cutoff: Some(5000), notes: "4200:30 -:90 3400:30 -:90 4200:30"),
+        (wave: Sawtooth, volume: 0.14, decay: 0.3, sustain: 0, cutoff: Some(1200), notes: "-:270 147>110:220"),
+    ],
+    // Someone inspected a human: a question, and a pause before the answer.
+    inspect: [(wave: Square, volume: 0.09, decay: 0.1, sustain: 0, width: 0.25, notes: "440:45 659:90 -:120 392:110")],
+    // Someone stirred up a rival's human: a word in its ear, and it sits up.
+    incite: [
+        (wave: Noise, volume: 0.17, decay: 0.05, sustain: 0.3, cutoff: Some(4500), notes: "3800:60 -:40 4600:60 -:40 3400:90"),
+        (wave: Sawtooth, volume: 0.13, decay: 0.3, sustain: 0, cutoff: Some(1600), notes: "-:300 147>294:200"),
+    ],
+    // The Informant told someone something: a coin, and a whisper.
+    tip: [
+        (wave: Triangle, volume: 0.24, decay: 0.12, sustain: 0, notes: "1319:60 988:110"),
+        (wave: Noise, volume: 0.12, decay: 0.08, sustain: 0.2, cutoff: Some(4000), notes: "-:190 3600:70 -:40 4200:120"),
+    ],
+    // Something of the player's was taken or broken: steps on tiptoe, and gone.
+    mischief: [
+        (wave: Triangle, volume: 0.27, decay: 0.07, sustain: 0, notes: "175:70 -:70 165:70 -:70 156:70 -:70 330>880:110"),
+    ],
+    // The humans' mood got worse: a low murmur behind a wall.
+    murmur: [
+        (wave: Noise, volume: 0.16, decay: 0.6, sustain: 0.5, cutoff: Some(700), notes: "500>800:130 800>400:170 450>750:120 750>350:260"),
+        (wave: Sawtooth, volume: 0.1, decay: 0.8, sustain: 0.6, cutoff: Some(500), notes: "98>110:300 92>82:380"),
+    ],
+    // The player's humans had soup: three ladles of it.
+    soup: [
+        (wave: Triangle, volume: 0.26, decay: 0.1, sustain: 0, notes: "165>294:70 -:70 175>311:70 -:70 156>277:90"),
+        (wave: Noise, volume: 0.05, decay: 0.06, sustain: 0, cutoff: Some(1600), notes: "1800>900:70 -:70 1800>900:70 -:70 1800>900:90"),
+    ],
+    // The Milk Bar paid.
+    win: [(wave: Square, volume: 0.09, decay: 0.2, sustain: 0, width: 0.25, notes: "523:70 659:70 523:70 784:240")],
+    // The humans rose: a horn that nobody has tested before.
+    alarm: [
+        (wave: Square, volume: 0.11, decay: 0.8, sustain: 0.7, width: 0.3, cutoff: Some(2400), notes: "294>440:260 -:60 294>440:260 -:60 294>440:420"),
+        (wave: Sawtooth, volume: 0.08, decay: 0.8, sustain: 0.6, cutoff: Some(900), notes: "147>220:260 -:60 147>220:260 -:60 147>220:420"),
+    ],
+    // Someone landed on a human: a thud, and the lid of a tin.
+    pounce: [
+        (wave: Noise, volume: 0.18, decay: 0.09, sustain: 0, cutoff: Some(900), notes: "900>300:110"),
+        (wave: Triangle, volume: 0.22, decay: 0.12, sustain: 0, notes: "150>60:120 -:180 1760:40 2349:120"),
+    ],
+    // Someone landed on nothing.
+    miss: [(wave: Noise, volume: 0.16, decay: 0.12, sustain: 0, cutoff: Some(700), notes: "700>250:140")],
+    // A human got away: boots, further and further off.
+    escape: [
+        (wave: Triangle, volume: 0.24, decay: 0.05, sustain: 0, notes: "220:50 -:30 262:50 -:30 311:50 -:30 370:50"),
+        (wave: Noise, volume: 0.08, decay: 0.03, sustain: 0, cutoff: Some(1500), notes: "1500:30 -:50 1700:30 -:50 1900:30 -:50 2100:30"),
+    ],
+    // A human wandered off.
+    stray: [(wave: Triangle, volume: 0.24, decay: 0.3, sustain: 0, notes: "330:90 294:90 247:90 196:220")],
+    // What happens to the colony, each while it shows on the map.
+    scenes: (
+        // Solar flare: a bright sweep up.
+        [
+            (wave: Noise, volume: 0.13, decay: 1.4, sustain: 0.1, notes: "700>7500:900 7500>5000:500"),
+            (wave: Triangle, volume: 0.2, decay: 1.2, sustain: 0.2, notes: "220>1320:900 1320:400"),
+        ],
+        // Crop blight: a dry rustle that sinks.
+        [
+            (wave: Noise, volume: 0.2, decay: 0.07, sustain: 0.1, cutoff: Some(5000), notes: "5200:90 -:50 4600:90 -:40 4000:110 -:60 3300:110 -:50 2600:130 -:60 1900:220"),
+            (wave: Triangle, volume: 0.16, decay: 1.2, sustain: 0.2, notes: "-:300 196>98:750"),
+        ],
+        // Gravity quake: a low rumble.
+        [
+            (wave: Noise, volume: 0.2, decay: 1.8, sustain: 0.3, cutoff: Some(260), notes: "300>520:500 520>240:700 240>420:300 420>120:400"),
+            (wave: Triangle, volume: 0.14, decay: 1.6, sustain: 0.3, notes: "46>38:300 52>40:300 44>36:300 50>30:900"),
+        ],
+        // Raider fleet: low engines, and a crate that is not theirs.
+        [
+            (wave: Sawtooth, volume: 0.17, decay: 1.5, sustain: 0.6, cutoff: Some(420), notes: "62>49:900 49:500"),
+            (wave: Noise, volume: 0.12, decay: 0.06, sustain: 0, notes: "-:1100 2600:60 -:110 1900:90"),
+        ],
+        // Supply shuttle: a lighter engine, and a chime.
+        [
+            (wave: Sawtooth, volume: 0.1, decay: 1.2, sustain: 0.5, cutoff: Some(900), notes: "165>98:800 98>82:200"),
+            (wave: Triangle, volume: 0.24, decay: 0.3, sustain: 0, notes: "-:1000 784:180 1047:420"),
+        ],
+        // Human holiday: two mugs meet, over a murmur.
+        [
+            (wave: Triangle, volume: 0.2, decay: 0.16, sustain: 0, notes: "1976:60 2637:240 -:500 1760:60 2349:280"),
+            (wave: Noise, volume: 0.14, decay: 0.6, sustain: 0.5, cutoff: Some(700), notes: "-:150 500>800:200 800>450:240 450>750:180 750>500:260 500>700:200 700>350:260"),
+        ],
+        // Union drive: boots, in step for once.
+        [
+            (wave: Noise, volume: 0.19, decay: 0.05, sustain: 0, cutoff: Some(700), notes: "700:70 -:180 600:70 -:180 700:70 -:180 600:70 -:180 700:70 -:180 600:80"),
+            (wave: Triangle, volume: 0.2, decay: 0.07, sustain: 0, notes: "95>70:70 -:180 85>62:70 -:180 95>70:70 -:180 85>62:70 -:180 95>70:70 -:180 85>62:80"),
+        ],
+        // Flood: water that keeps coming.
+        [
+            (wave: Noise, volume: 0.2, decay: 2, sustain: 0.8, cutoff: Some(1400), notes: "400>1300:450 1300>800:250 800>2000:450 2000>1000:650"),
+            (wave: Triangle, volume: 0.13, decay: 1.6, sustain: 0.5, notes: "87>131:700 131>110:1000"),
+        ],
+        // Sandstorm: a dry wind that rises, twists and lies down.
+        [
+            (wave: Noise, volume: 0.17, decay: 2, sustain: 0.7, cutoff: Some(6000), notes: "900>3800:600 3800>2400:300 2400>5200:400 5200>800:600"),
+            (wave: Sawtooth, volume: 0.05, decay: 1.8, sustain: 0.4, cutoff: Some(600), notes: "147>233:700 233>175:400 175>98:700"),
+        ],
+        // Jailbreak: a bolt, a hinge nobody has oiled, and then a long quiet.
+        [
+            (wave: Noise, volume: 0.2, decay: 0.08, sustain: 0, cutoff: Some(2200), notes: "1500:80 -:120 900:110"),
+            (wave: Sawtooth, volume: 0.07, decay: 1.2, sustain: 0.5, cutoff: Some(1500), notes: "-:420 311>392:380 370>294:420"),
+            (wave: Triangle, volume: 0.16, decay: 0.9, sustain: 0.2, notes: "98:90 -:110 65:160 -:860 55:600"),
+        ],
+        // Overgrowth: leaves that push past each other, and a stem that creaks upward.
+        [
+            (wave: Noise, volume: 0.13, decay: 0.3, sustain: 0.25, cutoff: Some(3200), notes: "1200>2600:170 -:60 1500>3000:150 -:50 1800>3400:130 -:40 2000>3800:120 -:40 2400>4200:110 -:40 2800>1400:500"),
+            (wave: Sawtooth, volume: 0.06, decay: 1.6, sustain: 0.5, cutoff: Some(900), notes: "82>98:260 -:60 98>123:260 -:60 123>165:260 -:60 165>247:440"),
+        ],
+        // Eruption: the ground gives, and something thick wells up and bubbles.
+        [
+            (wave: Noise, volume: 0.17, decay: 1.8, sustain: 0.6, cutoff: Some(420), notes: "300>120:380 120>260:500 260>140:1000"),
+            (wave: Triangle, volume: 0.15, decay: 1.8, sustain: 0.6, notes: "73>41:480 41>49:500 49>37:900"),
+            (wave: Square, volume: 0.05, decay: 0.09, sustain: 0, cutoff: Some(700), notes: "-:640 110>185:80 -:170 98>165:80 -:120 131>220:80 -:200 104>175:80 -:140 117>196:80"),
+        ],
+        // Deep freeze: ice that creeps, creaks, and rings where it has set.
+        [
+            (wave: Noise, volume: 0.11, decay: 1.8, sustain: 0.6, cutoff: Some(6500), notes: "2600>5200:700 5200>3600:500 3600>6000:700"),
+            (wave: Triangle, volume: 0.12, decay: 0.5, sustain: 0, notes: "-:300 2093:90 -:110 2489:80 -:170 1865:90 -:140 2794:80 -:120 2217:90 -:60 3136:560"),
+            (wave: Sawtooth, volume: 0.05, decay: 0.25, sustain: 0.1, cutoff: Some(900), notes: "-:180 92>110:160 -:330 104>82:180 -:360 87>116:200"),
+        ],
+        // Collision: something comes down for a second and a quarter, hits, and rolls out.
+        [
+            (wave: Triangle, volume: 0.16, decay: 1.2, sustain: 0.8, notes: "1568>196:1230 98>41:520"),
+            (wave: Noise, volume: 0.17, decay: 0.6, sustain: 0.1, cutoff: Some(2600), notes: "-:1240 1800>300:640"),
+            (wave: Square, volume: 0.09, decay: 0.09, sustain: 0, width: 0.25, notes: "-:1420 220:70 -:50 165:60 -:70 196:60 -:90 131:80"),
+        ],
+    ),
+    // Something good happened to the player: an announcement that is pleased with
+    // itself, and one that would rather not say.
+    good_news: [
+        (wave: Triangle, volume: 0.26, decay: 0.2, sustain: 0, notes: "523:80 659:80 784:80 -:40 659:80 1047:260"),
+        (wave: Square, volume: 0.05, decay: 0.15, sustain: 0, width: 0.25, notes: "262:160 330:160 392:260"),
+    ],
+    bad_news: [
+        (wave: Triangle, volume: 0.27, decay: 0.3, sustain: 0.2, notes: "392:130 370:130 349:130 233>220:380"),
+        (wave: Sawtooth, volume: 0.08, decay: 0.4, sustain: 0.2, cutoff: Some(900), notes: "-:390 117>110:380"),
+    ],
+    // A salvage beacon lit up: two pings from far away.
+    beacon: [(wave: Square, volume: 0.09, decay: 0.12, sustain: 0, width: 0.25, notes: "1319:90 -:110 1319:90 -:40 1760:160")],
+    // A land rush started.
+    rush: [(wave: Triangle, volume: 0.26, decay: 0.2, sustain: 0, notes: "392:90 523:90 784:200")],
+    // Someone got a plot.
+    claim: [(wave: Square, volume: 0.09, decay: 0.2, sustain: 0, notes: "392:60 523:60 659:130")],
+    // Another unit on each plot that made it. Pitched by how many.
+    dot: [(wave: Triangle, volume: 0.28, decay: 0.14, sustain: 0, notes: "440:70")],
+    // The player went short of Rations or Power.
+    short: [(wave: Triangle, volume: 0.28, decay: 0.4, sustain: 0.3, notes: "330>247:140 247>165:260")],
+    // The bidding opened.
+    bell: [
+        (wave: Triangle, volume: 0.23, decay: 0.35, sustain: 0, notes: "880:420"),
+        (wave: Triangle, volume: 0.1, decay: 0.2, sustain: 0, notes: "2217:300"),
+    ],
+    // The best bid rose or the best ask fell. Pitched by the price.
+    offer: [(wave: Square, volume: 0.07, decay: 0.09, sustain: 0, notes: "330:45")],
+    // A unit changed hands. Pitched by the price.
+    sale: [(wave: Triangle, volume: 0.30, decay: 0.18, sustain: 0, notes: "523:50 784:90")],
+    // The store sold its last unit.
+    sold_out: [(wave: Sawtooth, volume: 0.14, decay: 0.5, sustain: 0, notes: "147:130 -:40 110:320")],
+    // Each of a clock's last seconds.
+    tick: [(wave: Noise, volume: 0.12, decay: 0.05, sustain: 0, notes: "5000:28")],
+    // An auction closed.
+    close: [(wave: Triangle, volume: 0.28, decay: 0.3, sustain: 0, notes: "392:110 330:110 262:240")],
+    // A round is over.
+    finish: [(wave: Square, volume: 0.10, decay: 0.5, sustain: 0, notes: "262:110 330:110 392:110 330:110 523:420")],
+    // The game is over.
+    over: [
+        (wave: Triangle, volume: 0.27, decay: 0.4, sustain: 0.3, notes: "262:140 330:140 392:140 523:140 659:140 784:560"),
+        (wave: Square, volume: 0.06, decay: 0.4, sustain: 0.3, width: 0.25, notes: "131:280 196:280 262:560"),
+    ],
+    // The humans take their place on the final standings.
+    reveal: [
+        (wave: Square, volume: 0.09, decay: 0.3, sustain: 0.2, width: 0.25, notes: "165:120 -:60 165:120 -:60 196:120 -:60 247:120 233:520"),
+        (wave: Triangle, volume: 0.24, decay: 0.5, sustain: 0.2, notes: "82:360 98:360 116:520"),
+    ],
+    // The intro types its line, and something is stamped.
+    typed: [(wave: Noise, volume: 0.12, decay: 0.015, sustain: 0, cutoff: Some(3800), notes: "4200:22")],
+    stamp: [
+        (wave: Noise, volume: 0.16, decay: 0.05, sustain: 0, cutoff: Some(900), notes: "1100:90"),
+        (wave: Triangle, volume: 0.24, decay: 0.09, sustain: 0, notes: "150>60:140"),
+    ],
+)
