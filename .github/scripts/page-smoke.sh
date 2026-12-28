@@ -23,7 +23,9 @@ cat >"$work/index.html" <<'HTML'
 </script>
 HTML
 
-trap 'jobs -p | xargs kill; wait; rm -r "$work"' EXIT
+# The browser's helpers can outlive it and still write to its folder. What rm then
+# can't delete says nothing about the page.
+trap 'jobs -p | xargs kill; wait; rm -r "$work" || true' EXIT
 python3 -m http.server 8765 --bind 127.0.0.1 --directory "$work" >"$work/server.log" 2>&1 &
 within 20 curl -fs -o /dev/null http://127.0.0.1:8765/ || fail "the page is not served"
 "${BROWSER:-google-chrome}" --headless=new --no-sandbox --mute-audio \
